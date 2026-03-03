@@ -1,0 +1,30 @@
+@model List<Tarif>
+@{
+    ViewData["Title"] = "Yemekler";
+}
+
+<a asp-controller="Tarif" asp-action="Create" class="btn btn-primary my-3">Yemek Ekle</a>
+
+<div class="row">
+@if(Model.Any()){
+    foreach(var item in Model){
+
+ <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <img class="img-fluid" src="images/@item.Foto" />
+                <h3 class="card-title">@item.Ad</h3>
+                <p class="card-text">@item.Yonerge</p>
+                <a asp-action="Edit" asp-controller="Tarif" class="btn btn-success" asp-route-id="@item.Id">Düzelt</a>
+            </div>
+        </div>
+    </div>
+}
+}else{
+    <div class="row">
+        <div class="col-12">
+            <p>Tarif Yok</p>
+        </div>
+    </div>
+}
+</div>

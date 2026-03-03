@@ -1,0 +1,38 @@
+@model Tarif
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>@ViewData["Title"]</h1>
+@if(ViewBag.Hata!=null){
+    <p class="text-danger my-2">@ViewBag.Hata</p>
+}
+    <div asp-validation-summary="All"></div>
+    
+
+
+<form asp-controller="Tarif" asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" id="Ad" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+ <div class="mb-3">
+        <label asp-for="Malzeme" class="form-label"></label>
+        <input class="form-control" asp-for="Malzeme" id="Malzeme" />
+         <span asp-validation-for="Malzeme" class="text-danger"></span>
+    </div>
+ <div class="mb-3">
+        <label asp-for="Yonerge" class="form-label"></label>
+        <textarea class="form-control" name="Yonerge" id="Yonerge"></textarea>
+         <span asp-validation-for="Yonerge" class="text-danger"></span>
+    </div>
+     <div class="mb-3">
+        <label asp-for="Foto" class="form-label"></label>
+        <input type="file" class="form-control" name="Foto" id="Foto" />
+         <span asp-validation-for="Foto" class="text-danger"></span>
+    </div>
+     <div class="mb-3">
+        <input type="submit" class="btn btn-primary" value="Kaydet" />
+    </div>
+</form>
